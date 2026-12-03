@@ -1,0 +1,35 @@
+==============================================================
+PRÁTICA 1 — MULTITAREFAS
+==============================================================
+Tarefas (simulação de E/S):
+  - Sensor          1.00 s
+  - Banco de dados  2.00 s
+  - Relatório       1.50 s
+  Soma das durações: 4.50 s
+  Maior tarefa.....: 2.00 s
+
+--- MODO SEQUENCIAL ---
+  [MainThread] Sensor          previsto: 1.00 s | real: 1.00 s
+  [MainThread] Banco de dados  previsto: 2.00 s | real: 2.00 s
+  [MainThread] Relatório       previsto: 1.50 s | real: 1.50 s
+  Tempo total: 4.50 s
+
+--- MODO CONCORRENTE ---
+  [        T1] Sensor          previsto: 1.00 s | real: 1.00 s
+  [        T2] Banco de dados  previsto: 2.00 s | real: 2.00 s
+  [        T3] Relatório       previsto: 1.50 s | real: 1.50 s
+  Tempo total: 2.00 s
+
+==============================================================
+RESUMO
+==============================================================
+  Sequencial .....:  4.50 s
+  Concorrente ....:  2.00 s
+  Ganho ..........:  2.25x
+  Redução de tempo:  55.5%
+
+  As esperas se sobrepuseram: o modo concorrente ficou próximo
+  da tarefa mais longa, não da soma das durações.
+
+  start(): inicia a thread.
+  join() : bloqueia quem chamou até a thread terminar.
